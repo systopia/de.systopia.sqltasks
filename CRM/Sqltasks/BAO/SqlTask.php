@@ -592,7 +592,7 @@ class CRM_Sqltasks_BAO_SqlTask extends CRM_Sqltasks_DAO_SqlTask {
             throw new Exception('Task can not be disabled, other tasks depend on it');
           }
 
-          $this->$key = $value;
+          $this->$key = (int) $value;
           break;
 
         case 'parallel_exec':

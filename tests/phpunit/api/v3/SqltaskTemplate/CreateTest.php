@@ -57,14 +57,14 @@ class api_v3_SqltaskTemplate_CreateTest extends \PHPUnit\Framework\TestCase impl
       $templateFromApi = civicrm_api3('SqltaskTemplate', 'create', $templateData);
     }
     catch (CRM_Core_Exception $e) {
-      $this->assertEquals(FALSE, TRUE, 'SqltaskTemplate.create returns exception:' . $e->getMessage());
+      static::assertEquals(FALSE, TRUE, 'SqltaskTemplate.create returns exception:' . $e->getMessage());
     }
 
     $this->assertTrue(isset($templateFromApi['values']['id']), 'Template ID should be set');
     $templatesCountAfter = count(CRM_Sqltasks_BAO_SqltasksTemplate::getAll());
 
     $expectedTemplateCount = ($templatesCountBefore + 1);
-    $this->assertEquals(
+    static::assertEquals(
       ($templatesCountBefore + 1),
       $templatesCountAfter,
       'There should be exactly ' . $expectedTemplateCount . ' template in the database.'
@@ -75,7 +75,7 @@ class api_v3_SqltaskTemplate_CreateTest extends \PHPUnit\Framework\TestCase impl
     $this->assertTrue(!empty($template), 'Cannot find Template by id = ' . $templateFromApi['values']['id']);
 
     foreach (array_keys($templateData) as $property) {
-      $this->assertEquals(
+      static::assertEquals(
         $templateData[$property],
         $template->$property,
         sprintf("Template %s should be '%s'", $property, $templateData[$property])

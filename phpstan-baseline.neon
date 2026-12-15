@@ -936,24 +936,6 @@ parameters:
 			path: CRM/Sqltasks/Action/APIv4Call.php
 
 		-
-			message: '#^Binary operation "\." between non\-falsy\-string and array\<string\>\|string results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^BooleanAnd\: Condition between true and false are always false\.$#'
-			identifier: voku.BooleanAnd
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^BooleanAndNode\: Condition between true and false are always false\.$#'
-			identifier: voku.BooleanAndNode
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
 			message: '#^Call to CRM_Sqltasks_Action\:\:checkConfiguration\(\) on a separate line has no effect\.$#'
 			identifier: staticMethod.resultUnused
 			count: 1
@@ -974,7 +956,7 @@ parameters:
 		-
 			message: '''
 				#^Call to deprecated method createFromString\(\) of class League\\Csv\\AbstractCsv\:
-				since version 9\.27\.0
+				since version 9\.27\.0, use League\\Csv\\AbstractCsv\:\:fromString\(\) instead
 
 				Returns a new instance from a string\.$#
 			'''
@@ -985,7 +967,7 @@ parameters:
 		-
 			message: '''
 				#^Call to deprecated method getContent\(\) of class League\\Csv\\AbstractCsv\:
-				since version 9\.7\.0$#
+				since version 9\.7\.0, use League\\Csv\\AbstractCsv\:\:toString\(\) instead$#
 			'''
 			identifier: method.deprecated
 			count: 1
@@ -1001,44 +983,8 @@ parameters:
 			path: CRM/Sqltasks/Action/CSVExport.php
 
 		-
-			message: '#^Call to method getSFTPLog\(\) on an unknown class Net_SFTP\.$#'
-			identifier: class.notFound
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^Call to method login\(\) on an unknown class Net_SFTP\.$#'
-			identifier: class.notFound
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^Call to method put\(\) on an unknown class Net_SFTP\.$#'
-			identifier: class.notFound
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
 			message: '#^Cannot access offset ''values'' on array\|int\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^Concat\: string \(non\-falsy\-string\) in combination with non\-string \(array\<string\>\|string\) is not allowed\.$#'
-			identifier: voku.Concat
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^Constant NET_SFTP_LOCAL_FILE not found\.$#'
-			identifier: constant.notFound
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^Constant NET_SFTP_LOG_SIMPLE not found\.$#'
-			identifier: constant.notFound
 			count: 1
 			path: CRM/Sqltasks/Action/CSVExport.php
 
@@ -1049,26 +995,8 @@ parameters:
 			path: CRM/Sqltasks/Action/CSVExport.php
 
 		-
-			message: '#^Dead catch \- Exception is never thrown in the try block\.$#'
-			identifier: catch.neverThrown
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
 			message: '#^Do not throw the \\Exception base class\.$#'
 			count: 8
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^Instantiated class Net_SFTP not found\.$#'
-			identifier: class.notFound
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
-			identifier: notEqual.notAllowed
-			count: 1
 			path: CRM/Sqltasks/Action/CSVExport.php
 
 		-
@@ -1098,18 +1026,6 @@ parameters:
 		-
 			message: '#^Method CRM_Sqltasks_Action_CSVExport\:\:getColumnSpecs\(\) has no return type specified\.$#'
 			identifier: missingType.return
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^Method CRM_Sqltasks_Action_CSVExport\:\:getCredentials\(\) should return false but returns ''ERROR''\.$#'
-			identifier: return.type
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^Method CRM_Sqltasks_Action_CSVExport\:\:getCredentials\(\) should return false but returns array\{0\: non\-falsy\-string, user\: non\-empty\-string, 1\: non\-empty\-string, password\: non\-empty\-string, 2\: non\-empty\-string, host\: non\-empty\-string, 3\: non\-empty\-string, remote_path\: non\-falsy\-string, \.\.\.\}\.$#'
-			identifier: return.type
 			count: 1
 			path: CRM/Sqltasks/Action/CSVExport.php
 
@@ -1236,6 +1152,7 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$string of function trim expects string, mixed given\.$#'
 			identifier: argument.type
+			count: 7
 			path: CRM/Sqltasks/Action/CSVExport.php
 
 		-
@@ -1259,12 +1176,6 @@ parameters:
 		-
 			message: '#^Part \$email \(mixed\) of encapsed string cannot be cast to string\.$#'
 			identifier: encapsedStringPart.nonString
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^Path in require_once\(\) "Net/SFTP\.php" is not a file or it does not exist\.$#'
-			identifier: requireOnce.fileNotFound
 			count: 1
 			path: CRM/Sqltasks/Action/CSVExport.php
 
@@ -1853,6 +1764,18 @@ parameters:
 			path: CRM/Sqltasks/Action/RunPHP.php
 
 		-
+			message: '#^BooleanAnd\: Condition between bool and false are always false\.$#'
+			identifier: voku.BooleanAnd
+			count: 1
+			path: CRM/Sqltasks/Action/RunSQL.php
+
+		-
+			message: '#^BooleanAndNode\: Condition between bool and false are always false\.$#'
+			identifier: voku.BooleanAndNode
+			count: 1
+			path: CRM/Sqltasks/Action/RunSQL.php
+
+		-
 			message: '#^Call to CRM_Sqltasks_Action\:\:checkConfiguration\(\) on a separate line has no effect\.$#'
 			identifier: staticMethod.resultUnused
 			count: 1
@@ -2121,44 +2044,8 @@ parameters:
 			path: CRM/Sqltasks/Action/SegmentationExport.php
 
 		-
-			message: '#^Binary operation "\." between non\-falsy\-string and array\<string\>\|string results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^BooleanAnd\: Condition between true and false are always false\.$#'
-			identifier: voku.BooleanAnd
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^BooleanAndNode\: Condition between true and false are always false\.$#'
-			identifier: voku.BooleanAndNode
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
 			message: '#^Call to CRM_Sqltasks_Action\:\:checkConfiguration\(\) on a separate line has no effect\.$#'
 			identifier: staticMethod.resultUnused
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^Call to method getSFTPLog\(\) on an unknown class Net_SFTP\.$#'
-			identifier: class.notFound
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^Call to method login\(\) on an unknown class Net_SFTP\.$#'
-			identifier: class.notFound
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^Call to method put\(\) on an unknown class Net_SFTP\.$#'
-			identifier: class.notFound
 			count: 1
 			path: CRM/Sqltasks/Action/SegmentationExport.php
 
@@ -2175,33 +2062,9 @@ parameters:
 			path: CRM/Sqltasks/Action/SegmentationExport.php
 
 		-
-			message: '#^Concat\: string \(non\-falsy\-string\) in combination with non\-string \(array\<string\>\|string\) is not allowed\.$#'
-			identifier: voku.Concat
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^Constant NET_SFTP_LOCAL_FILE not found\.$#'
-			identifier: constant.notFound
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^Constant NET_SFTP_LOG_SIMPLE not found\.$#'
-			identifier: constant.notFound
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
 			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
 			identifier: empty.notAllowed
 			count: 8
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^Dead catch \- Exception is never thrown in the try block\.$#'
-			identifier: catch.neverThrown
-			count: 1
 			path: CRM/Sqltasks/Action/SegmentationExport.php
 
 		-
@@ -2217,18 +2080,6 @@ parameters:
 		-
 			message: '#^In method "CRM_Sqltasks_Action_SegmentationExport\:\:getFileName", caught "Exception" must be rethrown\. Either catch a more specific exception, add a "throw" clause in the "catch" block to propagate the exception or add a "// @ignoreException" comment\.$#'
 			count: 2
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^Instantiated class Net_SFTP not found\.$#'
-			identifier: class.notFound
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
-			identifier: notEqual.notAllowed
-			count: 1
 			path: CRM/Sqltasks/Action/SegmentationExport.php
 
 		-
@@ -2252,18 +2103,6 @@ parameters:
 		-
 			message: '#^Method CRM_Sqltasks_Action_SegmentationExport\:\:getAllTemplates\(\) has no return type specified\.$#'
 			identifier: missingType.return
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^Method CRM_Sqltasks_Action_SegmentationExport\:\:getCredentials\(\) should return false but returns ''ERROR''\.$#'
-			identifier: return.type
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^Method CRM_Sqltasks_Action_SegmentationExport\:\:getCredentials\(\) should return false but returns array\{0\: non\-falsy\-string, user\: non\-empty\-string, 1\: non\-empty\-string, password\: non\-empty\-string, 2\: non\-empty\-string, host\: non\-empty\-string, 3\: non\-empty\-string, remote_path\: non\-falsy\-string, \.\.\.\}\.$#'
-			identifier: return.type
 			count: 1
 			path: CRM/Sqltasks/Action/SegmentationExport.php
 
@@ -2390,12 +2229,6 @@ parameters:
 		-
 			message: '#^Part \$email \(mixed\) of encapsed string cannot be cast to string\.$#'
 			identifier: encapsedStringPart.nonString
-			count: 1
-			path: CRM/Sqltasks/Action/SegmentationExport.php
-
-		-
-			message: '#^Path in require_once\(\) "Net/SFTP\.php" is not a file or it does not exist\.$#'
-			identifier: requireOnce.fileNotFound
 			count: 1
 			path: CRM/Sqltasks/Action/SegmentationExport.php
 
@@ -2956,6 +2789,12 @@ parameters:
 			path: CRM/Sqltasks/BAO/SqlTask.php
 
 		-
+			message: '#^Property CRM_Sqltasks_DAO_SqlTask\:\:\$config \(string\) does not accept string\|false\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: CRM/Sqltasks/BAO/SqlTask.php
+
+		-
 			message: '#^Property CRM_Sqltasks_DAO_SqlTask\:\:\$last_execution \(string\) on left side of \?\? is not nullable\.$#'
 			identifier: nullCoalesce.property
 			count: 1
@@ -3351,12 +3190,6 @@ parameters:
 			path: CRM/Sqltasks/BAO/SqltasksExecution.php
 
 		-
-			message: '#^Only numeric types are allowed in post\-increment, int\|string given\.$#'
-			identifier: postInc.nonNumeric
-			count: 1
-			path: CRM/Sqltasks/BAO/SqltasksExecution.php
-
-		-
 			message: '#^Parameter \#1 \$stream of function fclose expects resource, resource\|false given\.$#'
 			identifier: argument.type
 			count: 1
@@ -3376,12 +3209,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#2 \$direction of method Civi\\Api4\\Generic\\AbstractQueryAction\:\:addOrderBy\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Sqltasks/BAO/SqltasksExecution.php
-
-		-
-			message: '#^Parameter \#3 \$objectId of static method CRM_Utils_Hook\:\:post\(\) expects int, int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: CRM/Sqltasks/BAO/SqltasksExecution.php
@@ -3489,25 +3316,7 @@ parameters:
 			path: CRM/Sqltasks/BAO/SqltasksTemplate.php
 
 		-
-			message: '#^Parameter \#3 \$id of static method CRM_Utils_Hook\:\:pre\(\) expects int\|null, bool given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Sqltasks/BAO/SqltasksTemplate.php
-
-		-
 			message: '#^Parameter \#3 \$id of static method CRM_Utils_Hook\:\:pre\(\) expects int\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Sqltasks/BAO/SqltasksTemplate.php
-
-		-
-			message: '#^Parameter \#3 \$objectId of static method CRM_Utils_Hook\:\:post\(\) expects int, bool given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Sqltasks/BAO/SqltasksTemplate.php
-
-		-
-			message: '#^Parameter \#3 \$objectId of static method CRM_Utils_Hook\:\:post\(\) expects int, int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: CRM/Sqltasks/BAO/SqltasksTemplate.php
@@ -3515,12 +3324,6 @@ parameters:
 		-
 			message: '#^Parameter \#4 \$objectRef of static method CRM_Utils_Hook\:\:post\(\) expects object\|null, array given\.$#'
 			identifier: argument.type
-			count: 1
-			path: CRM/Sqltasks/BAO/SqltasksTemplate.php
-
-		-
-			message: '#^Property CRM_Sqltasks_DAO_SqltasksTemplate\:\:\$id \(int\|string\|null\) does not accept bool\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: CRM/Sqltasks/BAO/SqltasksTemplate.php
 
@@ -6456,12 +6259,6 @@ parameters:
 			path: tests/phpunit/api/v3/SqlTasksActionTemplate/CreateTest.php
 
 		-
-			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:assertEquals\(\)\.$#'
-			identifier: staticMethod.dynamicCall
-			count: 4
-			path: tests/phpunit/api/v3/SqlTasksActionTemplate/CreateTest.php
-
-		-
 			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:assertTrue\(\)\.$#'
 			identifier: staticMethod.dynamicCall
 			count: 2
@@ -6519,12 +6316,6 @@ parameters:
 			message: '#^Dead catch \- CRM_Core_Exception is never thrown in the try block\.$#'
 			identifier: catch.neverThrown
 			count: 2
-			path: tests/phpunit/api/v3/SqlTasksActionTemplate/DeleteTest.php
-
-		-
-			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:assertEquals\(\)\.$#'
-			identifier: staticMethod.dynamicCall
-			count: 3
 			path: tests/phpunit/api/v3/SqlTasksActionTemplate/DeleteTest.php
 
 		-
@@ -6591,12 +6382,6 @@ parameters:
 			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
 			identifier: empty.notAllowed
 			count: 1
-			path: tests/phpunit/api/v3/SqltaskTemplate/CreateTest.php
-
-		-
-			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:assertEquals\(\)\.$#'
-			identifier: staticMethod.dynamicCall
-			count: 3
 			path: tests/phpunit/api/v3/SqltaskTemplate/CreateTest.php
 
 		-
