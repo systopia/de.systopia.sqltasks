@@ -98,7 +98,7 @@ class CRM_Sqltasks_BAO_SqltasksExecution extends CRM_Sqltasks_DAO_SqltasksExecut
       'log_to_file' => !empty($params['log_to_file']),
       'runtime'     => 0,
       'sqltask_id'  => $params['sqltask_id'],
-      'start_date'  => CRM_Utils_Array::value('start_date', $params, date('Y-m-d H:i:s')),
+      'start_date'  => $params['start_date'] ?? date('Y-m-d H:i:s'),
     ];
 
     $instance = new self($params);
@@ -297,7 +297,7 @@ class CRM_Sqltasks_BAO_SqltasksExecution extends CRM_Sqltasks_DAO_SqltasksExecut
     $this->save();
 
     if ($this->log_to_file) {
-      CRM_Core_Error::debug_log_message($this->renderLogMessage($message), FALSE, 'sqltasks');
+      Civi::log()->log($type, "[Task {$this->sqltask_id}] $message");
     }
   }
 

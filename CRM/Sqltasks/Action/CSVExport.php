@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 use CRM_Sqltasks_ExtensionUtil as E;
 use League\Csv\CharsetConverter;
-use League\Csv\EncloseField;
+use League\Csv\Quoting;
 use League\Csv\Writer;
 
 /**
@@ -74,7 +74,7 @@ class CRM_Sqltasks_Action_CSVExport extends CRM_Sqltasks_Action {
   /**
    * get a list of CSV field enclosure options
    */
-  public static function getEnclosureModes () {
+  public static function getEnclosureModes() {
     return [self::ENCLOSURE_NONE, self::ENCLOSURE_PARTIAL, self::ENCLOSURE_FULL];
   }
 
@@ -216,7 +216,7 @@ class CRM_Sqltasks_Action_CSVExport extends CRM_Sqltasks_Action {
     $filename = $this->getFileName();
     $filepath = $this->getFilePath($filename);
 
-    $out = Writer::createFromString('');
+    $out = Writer::fromString('');
 
     // then: run the query
     $export_table = $this->getExportTable();
@@ -241,11 +241,10 @@ class CRM_Sqltasks_Action_CSVExport extends CRM_Sqltasks_Action {
     $enclosureMode = $this->getConfigValue('enclosure_mode');
 
     if ($enclosureMode === self::ENCLOSURE_NONE) {
-      $out->setEnclosure(chr(0));
+      $out->setQuoting(Quoting::None);
     }
-
-    if ($enclosureMode === self::ENCLOSURE_NONE || $enclosureMode === self::ENCLOSURE_FULL) {
-      EncloseField::addTo($out, "\t\x1f");
+    elseif ($enclosureMode === self::ENCLOSURE_FULL) {
+      $out->setQuoting(Quoting::All);
     }
 
     // parse specs
@@ -281,13 +280,7 @@ class CRM_Sqltasks_Action_CSVExport extends CRM_Sqltasks_Action {
     }
     $query->free();
 
-    $csvOutput = $out->getContent();
-
-    if ($enclosureMode === self::ENCLOSURE_NONE) {
-      mb_internal_encoding($encoding);
-      $csvOutput = mb_ereg_replace(chr(0), '', $csvOutput);
-      mb_internal_encoding('UTF-8');
-    }
+    $csvOutput = $out->toString();
 
     file_put_contents($filepath, $csvOutput);
     $this->log("Written {$count} records to '{$filepath}'");

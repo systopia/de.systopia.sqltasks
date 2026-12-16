@@ -280,18 +280,6 @@ parameters:
 			path: CRM/Sqltasks/Action.php
 
 		-
-			message: '''
-				#^Call to deprecated method value\(\) of class CRM_Utils_Array\:
-				In most cases this can be replaced with
-				  \$list\[\$key\] \?\? \$default
-				with the minor difference that when \$list\[\$key\] exists and is NULL, this function will always
-				return NULL\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
-			path: CRM/Sqltasks/Action.php
-
-		-
 			message: '#^Cannot access offset ''actions'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -954,35 +942,6 @@ parameters:
 			path: CRM/Sqltasks/Action/CSVExport.php
 
 		-
-			message: '''
-				#^Call to deprecated method createFromString\(\) of class League\\Csv\\AbstractCsv\:
-				since version 9\.27\.0, use League\\Csv\\AbstractCsv\:\:fromString\(\) instead
-
-				Returns a new instance from a string\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '''
-				#^Call to deprecated method getContent\(\) of class League\\Csv\\AbstractCsv\:
-				since version 9\.7\.0, use League\\Csv\\AbstractCsv\:\:toString\(\) instead$#
-			'''
-			identifier: method.deprecated
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '''
-				#^Call to method addTo\(\) of deprecated class League\\Csv\\EncloseField\:
-				since version 9\.10\.0$#
-			'''
-			identifier: staticMethod.deprecatedClass
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
 			message: '#^Cannot access offset ''values'' on array\|int\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -1139,12 +1098,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$delimiter of method League\\Csv\\AbstractCsv\:\:setDelimiter\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
-			message: '#^Parameter \#1 \$encoding of function mb_internal_encoding expects string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: CRM/Sqltasks/Action/CSVExport.php
@@ -2257,27 +2210,9 @@ parameters:
 			path: CRM/Sqltasks/Action/SyncGroup.php
 
 		-
-			message: '#^Binary operation "\." between mixed and '' \['' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: CRM/Sqltasks/Action/SyncGroup.php
-
-		-
 			message: '#^Call to an undefined method object\:\:fetch\(\)\.$#'
 			identifier: method.notFound
 			count: 2
-			path: CRM/Sqltasks/Action/SyncGroup.php
-
-		-
-			message: '''
-				#^Call to deprecated method value\(\) of class CRM_Utils_Array\:
-				In most cases this can be replaced with
-				  \$list\[\$key\] \?\? \$default
-				with the minor difference that when \$list\[\$key\] exists and is NULL, this function will always
-				return NULL\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
 			path: CRM/Sqltasks/Action/SyncGroup.php
 
 		-
@@ -2341,27 +2276,9 @@ parameters:
 			path: CRM/Sqltasks/Action/SyncTag.php
 
 		-
-			message: '#^Binary operation "\." between mixed and '' \['' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: CRM/Sqltasks/Action/SyncTag.php
-
-		-
 			message: '#^Call to an undefined method object\:\:fetch\(\)\.$#'
 			identifier: method.notFound
 			count: 2
-			path: CRM/Sqltasks/Action/SyncTag.php
-
-		-
-			message: '''
-				#^Call to deprecated method value\(\) of class CRM_Utils_Array\:
-				In most cases this can be replaced with
-				  \$list\[\$key\] \?\? \$default
-				with the minor difference that when \$list\[\$key\] exists and is NULL, this function will always
-				return NULL\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
 			path: CRM/Sqltasks/Action/SyncTag.php
 
 		-
@@ -2831,29 +2748,6 @@ parameters:
 			path: CRM/Sqltasks/BAO/SqltasksExecution.php
 
 		-
-			message: '''
-				#^Call to deprecated method debug_log_message\(\) of class CRM_Core_Error\:
-				see https\://docs\.civicrm\.org/dev/en/latest/framework/logging/
-
-				Use \(e\.g\) `Civi\:\:log\(\)\-\>error\(\)` \(priority dependent\)\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
-			path: CRM/Sqltasks/BAO/SqltasksExecution.php
-
-		-
-			message: '''
-				#^Call to deprecated method value\(\) of class CRM_Utils_Array\:
-				In most cases this can be replaced with
-				  \$list\[\$key\] \?\? \$default
-				with the minor difference that when \$list\[\$key\] exists and is NULL, this function will always
-				return NULL\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
-			path: CRM/Sqltasks/BAO/SqltasksExecution.php
-
-		-
 			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
 			identifier: function.strict
 			count: 3
@@ -3262,18 +3156,6 @@ parameters:
 			path: CRM/Sqltasks/BAO/SqltasksTemplate.php
 
 		-
-			message: '''
-				#^Call to deprecated method value\(\) of class CRM_Utils_Array\:
-				In most cases this can be replaced with
-				  \$list\[\$key\] \?\? \$default
-				with the minor difference that when \$list\[\$key\] exists and is NULL, this function will always
-				return NULL\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
-			path: CRM/Sqltasks/BAO/SqltasksTemplate.php
-
-		-
 			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
 			identifier: empty.notAllowed
 			count: 2
@@ -3313,12 +3195,6 @@ parameters:
 			message: '#^Parameter \#1 \$dao of static method CRM_Sqltasks_BAO_SqltasksTemplate\:\:fromDAO\(\) expects CRM_Sqltasks_DAO_SqltasksTemplate, object given\.$#'
 			identifier: argument.type
 			count: 2
-			path: CRM/Sqltasks/BAO/SqltasksTemplate.php
-
-		-
-			message: '#^Parameter \#3 \$id of static method CRM_Utils_Hook\:\:pre\(\) expects int\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
 			path: CRM/Sqltasks/BAO/SqltasksTemplate.php
 
 		-
@@ -3913,41 +3789,9 @@ parameters:
 			path: CRM/Sqltasks/Upgrader.php
 
 		-
-			message: '''
-				#^Call to deprecated method rebuildMenuAndCaches\(\) of class CRM_Core_Invoke\:
-				Deprecated Feb 2025 in favor of Civi\:\:rebuild\(\)\.
-				  Reassess after Jun 2026\.
-				  For an extension bridging before\+after, suggest guard like\:
-				    if \(version_compare\(CRM_Utils_System\:\:version\(\), 'X\.Y\.Z', '\>\='\)\) Civi\:\:rebuild\(\.\.\.\)\-\>execute\(\)
-				    else CRM_Core_Invoke\:\:rebuildMenuAndCaches\(\);
-				  Choose an 'X\.Y\.Z' after determining that your preferred rebuild\-target\(s\) are specifically available in X\.Y\.Z\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 3
-			path: CRM/Sqltasks/Upgrader.php
-
-		-
-			message: '''
-				#^Call to deprecated method value\(\) of class CRM_Utils_Array\:
-				In most cases this can be replaced with
-				  \$list\[\$key\] \?\? \$default
-				with the minor difference that when \$list\[\$key\] exists and is NULL, this function will always
-				return NULL\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
-			path: CRM/Sqltasks/Upgrader.php
-
-		-
 			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
 			identifier: function.strict
 			count: 2
-			path: CRM/Sqltasks/Upgrader.php
-
-		-
-			message: '#^Cannot access offset \*NEVER\* on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
 			path: CRM/Sqltasks/Upgrader.php
 
 		-
@@ -4018,12 +3862,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$config of static method CRM_Sqltasks_Config_Format\:\:toLatest\(\) expects array\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Sqltasks/Upgrader.php
-
-		-
-			message: '#^Parameter \#2 \$list of static method CRM_Utils_Array\:\:value\(\) expects array\|ArrayAccess, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: CRM/Sqltasks/Upgrader.php

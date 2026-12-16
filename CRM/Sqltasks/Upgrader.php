@@ -119,7 +119,8 @@ class CRM_Sqltasks_Upgrader extends CRM_Extension_Upgrader_Base {
    * @return TRUE on success
    * @throws Exception
    */
-  public function upgrade_0082() {
+  // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
+  public function upgrade_0082(): bool {
     // input_required was added in 0.9, but we need it here to support direct
     // upgrades from < 0.8.2 to >= 0.9 as CRM_Sqltasks_Task::store() relies
     // on the column being present.
@@ -167,10 +168,11 @@ class CRM_Sqltasks_Upgrader extends CRM_Extension_Upgrader_Base {
         'scheduled_minute',
       ];
 
-      $config = json_decode($task->config, TRUE);
+      /** @var array<string, mixed> $config */
+      $config = json_decode($task->config, TRUE, flags: JSON_THROW_ON_ERROR);
 
       foreach ($schedules_keys as $i => $key) {
-        $config[$key] = CRM_Utils_Array::value($key, $config, $scheduled_vars[$i]);
+        $config[$key] = $config[$key] ?? $scheduled_vars[$i];
       }
 
       $task->updateAttributes(['config' => $config]);
@@ -187,7 +189,7 @@ class CRM_Sqltasks_Upgrader extends CRM_Extension_Upgrader_Base {
    */
   public function upgrade_0083() {
     $this->ctx->log->info('Clear template cache and rebuild menu...');
-    CRM_Core_Invoke::rebuildMenuAndCaches();
+    Civi::rebuild('*')->execute();
     return TRUE;
   }
 
@@ -488,7 +490,7 @@ class CRM_Sqltasks_Upgrader extends CRM_Extension_Upgrader_Base {
       $logging = new CRM_Logging_Schema();
       $logging->fixSchemaDifferences();
     }
-    CRM_Core_Invoke::rebuildMenuAndCaches();
+    Civi::rebuild('*')->execute();
     return TRUE;
   }
 
@@ -509,7 +511,7 @@ class CRM_Sqltasks_Upgrader extends CRM_Extension_Upgrader_Base {
    */
   public function upgrade_0300() {
     $this->ctx->log->info('Clear cache to activate new settings.');
-    CRM_Core_Invoke::rebuildMenuAndCaches();
+    Civi::rebuild('*')->execute();
     return TRUE;
   }
 

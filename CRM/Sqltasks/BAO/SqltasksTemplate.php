@@ -13,10 +13,10 @@ class CRM_Sqltasks_BAO_SqltasksTemplate extends CRM_Sqltasks_DAO_SqltasksTemplat
    *
    * @return CRM_Sqltasks_DAO_SqltasksTemplate|null
    */
-  public static function create ($params) {
+  public static function create($params) {
     $hook = empty($params['id']) ? 'create' : 'edit';
 
-    CRM_Utils_Hook::pre($hook, 'SqltasksTemplate', CRM_Utils_Array::value('id', $params), $params);
+    CRM_Utils_Hook::pre($hook, 'SqltasksTemplate', $params['id'] ?? NULL, $params);
     $instance = new CRM_Sqltasks_BAO_SqltasksTemplate();
     $instance->copyValues($params);
     $instance->last_modified = date('Y-m-d H:i:s');
