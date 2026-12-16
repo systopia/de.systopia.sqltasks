@@ -3783,12 +3783,6 @@ parameters:
 			path: CRM/Sqltasks/Page/Templates.php
 
 		-
-			message: '#^Argument of an invalid type array\|object supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: CRM/Sqltasks/Upgrader.php
-
-		-
 			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
 			identifier: function.strict
 			count: 2
@@ -3869,12 +3863,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$string of function explode expects string, mixed given\.$#'
 			identifier: argument.type
-			count: 1
-			path: CRM/Sqltasks/Upgrader.php
-
-		-
-			message: '#^Variable \$schedules_keys might not be defined\.$#'
-			identifier: variable.undefined
 			count: 1
 			path: CRM/Sqltasks/Upgrader.php
 

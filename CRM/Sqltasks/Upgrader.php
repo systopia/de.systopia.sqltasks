@@ -131,7 +131,6 @@ class CRM_Sqltasks_Upgrader extends CRM_Extension_Upgrader_Base {
 
     foreach (CRM_Sqltasks_BAO_SqlTask::generator() as $task) {
       $scheduled = $task->scheduled;
-      $scheduled_vars = [];
 
       switch ($scheduled) {
         case 'hourly':
@@ -171,7 +170,7 @@ class CRM_Sqltasks_Upgrader extends CRM_Extension_Upgrader_Base {
       /** @var array<string, mixed> $config */
       $config = json_decode($task->config, TRUE, flags: JSON_THROW_ON_ERROR);
 
-      foreach ($schedules_keys as $i => $key) {
+      foreach ($scheduled_keys as $i => $key) {
         $config[$key] = $config[$key] ?? $scheduled_vars[$i];
       }
 
