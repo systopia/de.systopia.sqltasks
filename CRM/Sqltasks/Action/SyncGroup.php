@@ -213,7 +213,7 @@ class CRM_Sqltasks_Action_SyncGroup extends CRM_Sqltasks_Action_ContactSet {
       'return'       => 'id,title',
     ])['values'];
     foreach ($group_query as $group) {
-      $group_list[$group['id']] = CRM_Utils_Array::value('title', $group, 'Group') . ' [' . $group['id'] . ']';
+      $group_list[$group['id']] = ($group['title'] ?? 'Group') . ' [' . $group['id'] . ']';
     }
     return $group_list;
   }

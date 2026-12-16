@@ -165,7 +165,7 @@ class CRM_Sqltasks_Action_SyncTag extends CRM_Sqltasks_Action_ContactSet {
       'return'       => 'id,name',
     ])['values'];
     foreach ($tag_query as $tag) {
-      $tag_list[$tag['id']] = CRM_Utils_Array::value('name', $tag, 'Tag') . ' [' . $tag['id'] . ']';
+      $tag_list[$tag['id']] = ($tag['name'] ?? 'Tag') . ' [' . $tag['id'] . ']';
     }
     return $tag_list;
   }

@@ -386,13 +386,11 @@ abstract class CRM_Sqltasks_Action {
         'return'       => 'id,title',
       ])['values'];
       foreach ($campaign_query as $campaign) {
-        self::$_campaign_list[$campaign['id']] = CRM_Utils_Array::value(
-          'title', $campaign, "Campaign {$campaign['id']}"
-        );
+        self::$_campaign_list[$campaign['id']] = $campaign['title'] ?? "Campaign {$campaign['id']}";
       }
     }
 
-    // add camapaigns to list
+    // add campaigns to list
     foreach (self::$_campaign_list as $key => $value) {
       $campaign_list[$key] = $value;
     }
