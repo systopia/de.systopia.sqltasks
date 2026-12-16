@@ -241,10 +241,9 @@ class CRM_Sqltasks_Action_CSVExport extends CRM_Sqltasks_Action {
     $enclosureMode = $this->getConfigValue('enclosure_mode');
 
     if ($enclosureMode === self::ENCLOSURE_NONE) {
-      $out->setEnclosure(chr(0));
+      $out->setQuoting(Quoting::None);
     }
-
-    if ($enclosureMode === self::ENCLOSURE_NONE || $enclosureMode === self::ENCLOSURE_FULL) {
+    elseif ($enclosureMode === self::ENCLOSURE_FULL) {
       $out->setQuoting(Quoting::All);
     }
 
@@ -282,12 +281,6 @@ class CRM_Sqltasks_Action_CSVExport extends CRM_Sqltasks_Action {
     $query->free();
 
     $csvOutput = $out->toString();
-
-    if ($enclosureMode === self::ENCLOSURE_NONE) {
-      mb_internal_encoding($encoding);
-      $csvOutput = mb_ereg_replace(chr(0), '', $csvOutput);
-      mb_internal_encoding('UTF-8');
-    }
 
     file_put_contents($filepath, $csvOutput);
     $this->log("Written {$count} records to '{$filepath}'");

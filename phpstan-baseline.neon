@@ -1103,12 +1103,6 @@ parameters:
 			path: CRM/Sqltasks/Action/CSVExport.php
 
 		-
-			message: '#^Parameter \#1 \$encoding of function mb_internal_encoding expects string\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Sqltasks/Action/CSVExport.php
-
-		-
 			message: '#^Parameter \#1 \$string of function trim expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 7
