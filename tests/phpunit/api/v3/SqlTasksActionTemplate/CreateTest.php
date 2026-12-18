@@ -49,7 +49,7 @@ class api_v3_SqltasksActionTemplate_CreateTest extends \PHPUnit\Framework\TestCa
       $templatesCountBefore = $this->callAPISuccessGetCount('SqltasksActionTemplate', []);
     }
     catch (CRM_Core_Exception $e) {
-      $this->assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.get returns exception:' . $e->getMessage());
+      static::assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.get returns exception:' . $e->getMessage());
     }
 
     $templateData = [
@@ -64,7 +64,7 @@ class api_v3_SqltasksActionTemplate_CreateTest extends \PHPUnit\Framework\TestCa
       );
     }
     catch (CRM_Core_Exception $e) {
-      $this->assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.create returns exception:' . $e->getMessage());
+      static::assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.create returns exception:' . $e->getMessage());
     }
 
     $this->assertTrue(isset(reset($templateFromApi['values'])['id']), 'Template ID should be set');
@@ -73,11 +73,11 @@ class api_v3_SqltasksActionTemplate_CreateTest extends \PHPUnit\Framework\TestCa
       $templatesCountAfter = $this->callAPISuccessGetCount('SqltasksActionTemplate', []);
     }
     catch (CRM_Core_Exception $e) {
-      $this->assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.get returns exception:' . $e->getMessage());
+      static::assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.get returns exception:' . $e->getMessage());
     }
 
     $expectedTemplateCount = ($templatesCountBefore + 1);
-    $this->assertEquals(
+    static::assertEquals(
       ($templatesCountBefore + 1),
       $templatesCountAfter,
       'There should be exactly ' . $expectedTemplateCount . ' template in the database.'
@@ -88,12 +88,12 @@ class api_v3_SqltasksActionTemplate_CreateTest extends \PHPUnit\Framework\TestCa
       $template = civicrm_api3('SqltasksActionTemplate', 'get', ['id' => reset($templateFromApi['values'])['id']]);
     }
     catch (CRM_Core_Exception $e) {
-      $this->assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.get returns exception:' . $e->getMessage());
+      static::assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.get returns exception:' . $e->getMessage());
     }
     $this->assertTrue(!empty($template), 'Cannot find Template by id = ' . reset($templateFromApi['values'])['id']);
 
     foreach (array_keys($templateData) as $property) {
-      $this->assertEquals(
+      static::assertEquals(
         $templateData[$property],
         reset($template['values'])[$property],
         sprintf("Template %s should be '%s'", $property, $templateData[$property])

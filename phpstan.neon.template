@@ -6,8 +6,5 @@ includes:
 	- phpstan.neon.dist
 
 parameters:
-        scanDirectories:
-                - /var/www/civicrm_env/bic/drupal/vendor/civicrm/civicrm-core/api/
-                - /var/www/civicrm_env/bic/drupal/vendor/civicrm/civicrm-core/CRM/
-        bootstrapFiles:
-                - /var/www/civicrm_env/bic/drupal/vendor/autoload.php
+	bootstrapFiles:
+		- {VENDOR_DIR}/autoload.php

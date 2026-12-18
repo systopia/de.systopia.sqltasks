@@ -2,6 +2,8 @@
 
 declare(strict_types = 1);
 
+use phpseclib3\Net\SFTP;
+
 /**
  * Trait for Action classes that upload file with sftp
  */
@@ -9,7 +11,8 @@ trait CRM_Sqltasks_Action_SftpTrait {
 
   /**
    * Parse the credentials
-   * @return FALSE if nothing is entered, 'ERROR' if it cannot be parsed
+   * @return array{user: string, password: string, host: string, remote_path: string}|'ERROR'|FALSE
+   *   FALSE if nothing is entered, 'ERROR' if it cannot be parsed
    */
   public function getCredentials() {
     $credentials = $this->getConfigValue('upload');
@@ -39,33 +42,14 @@ trait CRM_Sqltasks_Action_SftpTrait {
    */
   public function uploadSftp(string $filename, string $filepath) {
     $credentials = $this->getCredentials();
-    if ($credentials && $credentials != 'ERROR') {
+    if (is_array($credentials)) {
       // connect
-      if (class_exists(\phpseclib3\Net\SFTP::class)) {
-        $sftpClass = \phpseclib3\Net\SFTP::class;
-        $sftp = new $sftpClass($credentials['host']);
-        $mode = $sftpClass::SOURCE_LOCAL_FILE;
-        if (!defined('NET_SFTP_LOGGING') && defined($sftpClass . '::LOG_SIMPLE')) {
-          define('NET_SFTP_LOGGING', constant($sftpClass . '::LOG_SIMPLE'));
-        }
+      $sftp = new SFTP($credentials['host']);
+      $mode = SFTP::SOURCE_LOCAL_FILE;
+      if (!defined('NET_SFTP_LOGGING')) {
+        define('NET_SFTP_LOGGING', SFTP::LOG_SIMPLE);
       }
-      elseif (class_exists(\phpseclib\Net\SFTP::class)) {
-        $sftpClass = \phpseclib\Net\SFTP::class;
-        $sftp = new $sftpClass($credentials['host']);
-        $mode = $sftpClass::SOURCE_LOCAL_FILE;
-        if (!defined('NET_SFTP_LOGGING') && defined($sftpClass . '::LOG_SIMPLE')) {
-          define('NET_SFTP_LOGGING', constant($sftpClass . '::LOG_SIMPLE'));
-        }
-      }
-      else {
-        // legacy phpseclib v1 (PEAR-style)
-        require_once 'Net/SFTP.php';
-        $sftp = new Net_SFTP($credentials['host']);
-        $mode = NET_SFTP_LOCAL_FILE;
-        if (!defined('NET_SFTP_LOGGING') && defined('NET_SFTP_LOG_SIMPLE')) {
-          define('NET_SFTP_LOGGING', NET_SFTP_LOG_SIMPLE);
-        }
-      }
+
       if (!$sftp->login($credentials['user'], $credentials['password'])) {
         throw new Exception("Login to {$credentials['user']}@{$credentials['host']} Failed", 1);
       }
@@ -109,6 +93,7 @@ trait CRM_Sqltasks_Action_SftpTrait {
     try {
       return call_user_func($callable);
     }
+    // @phpstan-ignore catch.neverThrown
     catch (Exception $e) {
       // get whole inheritance chain
       $errors = class_parents($e);
@@ -116,15 +101,15 @@ trait CRM_Sqltasks_Action_SftpTrait {
 
       // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
       // if unexpected, re-throw
-      if (!array_intersect($errors, $expectedErrors)) {
+      if ([] === array_intersect($errors, $expectedErrors)) {
         throw $e;
       }
 
       // exponential backoff
-      if ((int) $maxRetries > 0) {
+      if ($maxRetries > 0) {
         $this->log('Error during SFTP Upload (retrying): ' . $e->getMessage(), 'error');
 
-        usleep($initialWait * 1E6);
+        sleep($initialWait);
         return $this->retrySftp($callable, $maxRetries - 1, $initialWait * $exponent, $expectedErrors, $exponent);
       }
 

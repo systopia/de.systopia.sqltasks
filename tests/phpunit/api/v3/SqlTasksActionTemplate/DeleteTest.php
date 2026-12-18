@@ -49,7 +49,7 @@ class api_v3_SqltasksActionTemplate_DeleteTest extends \PHPUnit\Framework\TestCa
       $templatesCountBefore = $this->callAPISuccessGetCount('SqltasksActionTemplate', []);
     }
     catch (CRM_Core_Exception $e) {
-      $this->assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.get returns exception:' . $e->getMessage());
+      static::assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.get returns exception:' . $e->getMessage());
     }
 
     try {
@@ -60,7 +60,7 @@ class api_v3_SqltasksActionTemplate_DeleteTest extends \PHPUnit\Framework\TestCa
       ]);
     }
     catch (CRM_Core_Exception $e) {
-      $this->assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.create returns exception:' . $e->getMessage());
+      static::assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.create returns exception:' . $e->getMessage());
     }
     $this->assertTrue(isset(reset($templateFromApi['values'])['id']), 'Template ID should be set');
 
@@ -68,17 +68,17 @@ class api_v3_SqltasksActionTemplate_DeleteTest extends \PHPUnit\Framework\TestCa
       civicrm_api3('SqltasksActionTemplate', 'delete', ['id' => reset($templateFromApi['values'])['id']]);
     }
     catch (CRM_Core_Exception $e) {
-      $this->assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.delete returns exception:' . $e->getMessage());
+      static::assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.delete returns exception:' . $e->getMessage());
     }
 
     try {
       $templatesCountAfterDelete = $this->callAPISuccessGetCount('SqltasksActionTemplate', []);
     }
     catch (CRM_Core_Exception $e) {
-      $this->assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.get returns exception:' . $e->getMessage());
+      static::assertEquals(FALSE, TRUE, 'SqltasksActionTemplate.get returns exception:' . $e->getMessage());
     }
 
-    $this->assertEquals(
+    static::assertEquals(
       $templatesCountBefore,
       $templatesCountAfterDelete,
       'There should be exactly ' . $templatesCountBefore . ' template in the database.'
